@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Delish Study Hub GPA Calculator - Track your academic performance with our easy-to-use GPA calculator">
+    <meta name="theme-color" content="#2563EB">
+    <title>Delish Study Hub | GPA Calculator & Grade Tracker</title>
+    
+    <style>
+        /* ==================== CSS RESET & VARIABLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Color Palette */
+            --primary: #2563EB;
+            --primary-dark: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary: #FFFFFF;
+            --accent: #10B981;
+            --accent-dark: #059669;
+            --warning: #F59E0B;
+            --warning-dark: #d97706;
+            --danger: #EF4444;
+            --danger-dark: #dc2626;
+            --background: #F8FAFC;
+            --text: #1E293B;
+            --text-light: #64748B;
+            --border: #E2E8F0;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            
+            /* Spacing */
+            --spacing-xs: 8px;
+            --spacing-sm: 12px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            
+            /* Border Radius */
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-full: 9999px;
+            
+            /* Typography */
+            --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        
+        /* ==================== FONTS ==================== */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        /* ==================== GLOBAL STYLES ==================== */
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text);
+            line-height: 1.6;
+            padding: var(--spacing-md);
+            overflow-x: hidden;
+        }
+        
+        /* ==================== CONTAINER ==================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        /* ==================== HEADER ==================== */
+        .header {
+            background: white;
+            padding: var(--spacing-lg) var(--spacing-xl);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--shadow-xl);
+            position: sticky;
+            top: var(--spacing-md);
+            z-index: 100;
+            animation: slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+        
+        .brand {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .brand h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(20px, 5vw, 28px);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .brand-logo {
+            font-size: clamp(24px, 6vw, 32px);
+        }
+        
+        .brand-tagline {
+            font-size: clamp(11px, 2.5vw, 13px);
+            color: var(--text-light);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .gpa-display {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: var(--radius-md);
+            text-align: center;
+            min-width: clamp(140px, 40vw, 200px);
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .gpa-display:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .gpa-label {
+            font-size: clamp(10px, 2.5vw, 12px);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.95;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .gpa-value {
+            font-family: var(--font-heading);
+            font-size: clamp(32px, 8vw, 48px);
+            font-weight: 800;
+            line-height: 1;
+            margin: 4px 0;
+        }
+        
+        .gpa-class {
+            font-size: clamp(9px, 2vw, 11px);
+            opacity: 0.9;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+        
+        /* ==================== CARDS ==================== */
+        .card {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--shadow);
+            animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 2px solid var(--border);
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+        
+        .card-title {
+            font-family: var(--font-heading);
+            font-size: clamp(18px, 4vw, 22px);
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .card-icon {
+            font-size: clamp(20px, 5vw, 24px);
+        }
+        
+        /* ==================== WELCOME BANNER ==================== */
+        .welcome {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--shadow-xl);
+            animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .welcome h2 {
+            font-family: var(--font-heading);
+            font-size: clamp(20px, 5vw, 26px);
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .welcome p {
+            font-size: clamp(14px, 3.5vw, 16px);
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+        
+        /* ==================== INSTRUCTIONS ==================== */
+        .instructions {
+            background: #FEF3C7;
+            border-left: 4px solid var(--warning);
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: var(--radius-sm);
+            margin-bottom: var(--spacing-lg);
+            animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
+        }
+        
+        .instructions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            padding: var(--spacing-xs);
+            margin: calc(-1 * var(--spacing-xs));
+            border-radius: var(--radius-sm);
+            transition: background 0.2s ease;
+        }
+        
+        .instructions-header:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        
+        .instructions-header:active {
+            transform: scale(0.99);
+        }
+        
+        .instructions-title {
+            font-weight: 600;
+            color: #92400E;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: clamp(14px, 3.5vw, 16px);
+        }
+        
+        .instructions-toggle {
+            color: #92400E;
+            font-size: 20px;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .instructions-toggle.open {
+            transform: rotate(180deg);
+        }
+        
+        .instructions-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .instructions-content.open {
+            max-height: 600px;
+            margin-top: var(--spacing-md);
+        }
+        
+        .instructions ul {
+            margin-left: var(--spacing-lg);
+            color: #78350F;
+        }
+        
+        .instructions li {
+            margin: var(--spacing-xs) 0;
+            font-size: clamp(13px, 3vw, 15px);
+            line-height: 1.6;
+        }
+        
+        /* ==================== FORMS ==================== */
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            font-weight: 600;
+            color: var(--text);
+            font-size: clamp(13px, 3vw, 14px);
+        }
+        
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: clamp(14px, 3.5vw, 16px);
+            font-family: var(--font-body);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            min-height: 44px;
+            background: white;
+            color: var(--text);
+        }
+        
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        input[type="text"]:invalid:not(:placeholder-shown),
+        input[type="number"]:invalid:not(:placeholder-shown) {
+            border-color: var(--danger);
+        }
+        
+        /* ==================== BUTTONS ==================== */
+        .btn {
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: clamp(14px, 3.5vw, 16px);
+            font-weight: 600;
+            font-family: var(--font-body);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-xs);
+            min-height: 44px;
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn:active {
+            transform: scale(0.97);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-primary:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+            color: white;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-danger:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: white;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-success:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), var(--warning-dark));
+            color: white;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-warning:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+        
+        .btn-block {
+            width: 100%;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+        
+        .btn-sm {
+            padding: var(--spacing-xs) var(--spacing-md);
+            font-size: clamp(12px, 3vw, 14px);
+            min-height: 36px;
+        }
+        
+        /* ==================== TABLE ==================== */
+        .table-container {
+            overflow-x: auto;
+            margin-top: var(--spacing-lg);
+            border-radius: var(--radius-sm);
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: clamp(13px, 3vw, 15px);
+        }
+        
+        thead {
+            background: var(--background);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        th {
+            padding: var(--spacing-md);
+            text-align: left;
+            font-weight: 700;
+            color: var(--text);
+            font-size: clamp(12px, 2.8vw, 14px);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+        
+        tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s ease;
+        }
+        
+        tbody tr:hover {
+            background: var(--background);
+        }
+        
+        tbody tr:nth-child(even) {
+            background: #F9FAFB;
+        }
+        
+        tbody tr:nth-child(even):hover {
+            background: var(--background);
+        }
+        
+        td {
+            padding: var(--spacing-md);
+            color: var(--text);
+        }
+        
+        .grade-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: clamp(12px, 3vw, 14px);
+        }
+        
+        .grade-A { background: #D1FAE5; color: #065F46; }
+        .grade-B { background: #DBEAFE; color: #1E40AF; }
+        .grade-C { background: #FEF3C7; color: #92400E; }
+        .grade-D { background: #FED7AA; color: #9A3412; }
+        .grade-E { background: #FEE2E2; color: #991B1B; }
+        .grade-F { background: #FEE2E2; color: #7F1D1D; font-weight: 800; }
+        
+        .empty-state {
+            text-align: center;
+            padding: clamp(40px, 10vw, 80px) var(--spacing-lg);
+            color: var(--text-light);
+        }
+        
+        .empty-state-icon {
+            font-size: clamp(48px, 12vw, 72px);
+            margin-bottom: var(--spacing-md);
+            opacity: 0.5;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .empty-state-text {
+            font-size: clamp(16px, 4vw, 18px);
+            font-weight: 500;
+        }
+        
+        /* ==================== STATISTICS ==================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .stat-label {
+            font-size: clamp(11px, 2.5vw, 13px);
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .stat-value {
+            font-family: var(--font-heading);
+            font-size: clamp(24px, 6vw, 32px);
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+        
+        /* ==================== CHART ==================== */
+        .chart-container {
+            margin-top: var(--spacing-lg);
+            padding: var(--spacing-lg);
+            background: var(--background);
+            border-radius: var(--radius-md);
+        }
+        
+        .chart-title {
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+            color: var(--text);
+            font-size: clamp(15px, 3.5vw, 17px);
+        }
+        
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: clamp(150px, 40vw, 220px);
+            gap: var(--spacing-xs);
+        }
+        
+        .chart-bar {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+        
+        .chart-bar-fill {
+            width: 100%;
+            background: linear-gradient(to top, var(--primary), #60a5fa);
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            min-height: 4px;
+        }
+        
+        .chart-bar-fill:hover {
+            background: linear-gradient(to top, var(--accent), #34d399);
+        }
+        
+        .chart-bar-value {
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 700;
+            font-size: clamp(12px, 3vw, 14px);
+            color: var(--text);
+            background: white;
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .chart-bar-label {
+            font-weight: 700;
+            font-size: clamp(13px, 3.2vw, 16px);
+            color: var(--text);
+        }
+        
+        /* ==================== ALERTS ==================== */
+        .alert {
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: var(--radius-sm);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+            animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: clamp(13px, 3vw, 15px);
+            line-height: 1.6;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .alert-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .alert-success {
+            background: #D1FAE5;
+            color: #065F46;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .alert-danger {
+            background: #FEE2E2;
+            color: #991B1B;
+            border-left: 4px solid var(--danger);
+        }
+        
+        .alert-warning {
+            background: #FEF3C7;
+            color: #92400E;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .alert-info {
+            background: #DBEAFE;
+            color: #1E40AF;
+            border-left: 4px solid var(--primary);
+        }
+        
+        /* ==================== MODAL ==================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-lg);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            max-width: 500px;
+            width: 100%;
+            box-shadow: var(--shadow-xl);
+            animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .modal-header {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .modal-title {
+            font-family: var(--font-heading);
+            font-size: clamp(20px, 5vw, 24px);
+            font-weight: 700;
+            color: var(--text);
+        }
+        
+        .modal-body {
+            margin-bottom: var(--spacing-lg);
+            color: var(--text-light);
+            font-size: clamp(14px, 3.5vw, 16px);
+            line-height: 1.7;
+        }
+        
+        .modal-footer {
+            display: flex;
+            gap: var(--spacing-sm);
+            justify-content: flex-end;
+        }
+        
+        /* ==================== MOBILE RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            body {
+                padding: var(--spacing-sm);
+            }
+            
+            .header {
+                padding: var(--spacing-md) var(--spacing-lg);
+                top: var(--spacing-sm);
+            }
+            
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .gpa-display {
+                width: 100%;
+            }
+            
+            .card {
+                padding: var(--spacing-md);
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .btn-group .btn {
+                width: 100%;
+            }
+            
+            table {
+                font-size: 12px;
+            }
+            
+            th, td {
+                padding: var(--spacing-sm);
+            }
+            
+            .modal-content {
+                padding: var(--spacing-lg);
+            }
+            
+            .welcome {
+                padding: var(--spacing-lg);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            th:last-child,
+            td:last-child {
+                position: sticky;
+                right: 0;
+                background: white;
+                box-shadow: -2px 0 4px rgba(0, 0, 0, 0.05);
+            }
+            
+            tbody tr:nth-child(even) th:last-child,
+            tbody tr:nth-child(even) td:last-child {
+                background: #F9FAFB;
+            }
+        }
+        
+        /* ==================== UTILITIES ==================== */
+        .text-center {
+            text-align: center;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+            position: relative;
+        }
+        
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* ==================== PRINT STYLES ==================== */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .btn,
+            .instructions,
+            .modal,
+            .welcome {
+                display: none !important;
+            }
+            
+            .header {
+                position: static;
+                box-shadow: none;
+                border: 2px solid var(--border);
+            }
+            
+            .card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid var(--border);
+                page-break-inside: avoid;
+            }
+            
+            .gpa-display {
+                background: var(--background) !important;
+                color: var(--text) !important;
+                border: 2px solid var(--primary);
+            }
+        }
+        
+        /* ==================== ACCESSIBILITY ==================== */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+        
+        :focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+        
+        /* ==================== SMOOTH TRANSITIONS ==================== */
+        * {
+            transition-property: background-color, border-color, color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ==================== HEADER ==================== -->
+        <header class="header" role="banner">
+            <div class="header-content">
+                <div class="brand">
+                    <h1>
+                        <span class="brand-logo">🎓</span>
+                        <span>Delish Study Hub</span>
+                    </h1>
+                    <p class="brand-tagline">Your Academic Success Partner</p>
+                </div>
+                <div class="gpa-display" id="headerGPA" role="status" aria-live="polite">
+                    <div class="gpa-label">Current GPA</div>
+                    <div class="gpa-value">0.00</div>
+                    <div class="gpa-class">No classification</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== WELCOME SECTION ==================== -->
+        <section class="welcome" role="contentinfo">
+            <h2>📚 Welcome to Your GPA Calculator!</h2>
+            <p>Track your academic performance with ease using the Nigerian 5-point grading system. Add your courses, monitor your progress, predict future outcomes, and achieve your academic goals. Your data is automatically saved and always secure.</p>
+        </section>
+
+        <!-- ==================== INSTRUCTIONS ==================== -->
+        <aside class="instructions" role="complementary">
+            <div class="instructions-header" onclick="toggleInstructions()" role="button" tabindex="0" aria-expanded="false" aria-controls="instructionsContent">
+                <div class="instructions-title">
+                    <span aria-hidden="true">💡</span>
+                    <span>Quick Start Guide</span>
+                </div>
+                <span class="instructions-toggle" id="instructionsToggle" aria-hidden="true">▼</span>
+            </div>
+            <div class="instructions-content" id="instructionsContent">
+                <ul>
+                    <li><strong>Add Courses:</strong> Enter course name/code, credit units (1-6), and grade (A-F)</li>
+                    <li><strong>Grading Scale:</strong> A=5.0, B=4.0, C=3.0, D=2.0, E=1.0, F=0.0</li>
+                    <li><strong>Real-time Updates:</strong> Your GPA updates automatically as you add courses</li>
+                    <li><strong>Cumulative Tracking:</strong> Include previous semester data for overall GPA</li>
+                    <li><strong>Goal Setting:</strong> Use the predictor to plan your target GPA</li>
+                    <li><strong>Data Management:</strong> Export, import, or print your academic records</li>
+                    <li><strong>Auto-Save:</strong> All changes are saved automatically to your browser</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- ==================== ADD COURSE FORM ==================== -->
+        <section class="card" role="form">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <span class="card-icon" aria-hidden="true">➕</span>
+                    <span>Add Course</span>
+                </h2>
+            </div>
+            
+            <form id="courseForm" onsubmit="addCourse(event)" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="courseName">
+                            Course Name/Code <span aria-label="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="courseName" 
+                            placeholder="e.g., MTH 101 - Calculus" 
+                            required
+                            autocomplete="off"
+                            aria-required="true"
+                            minlength="2"
+                            maxlength="100"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="creditUnits">
+                            Credit Units <span aria-label="required">*</span>
+                        </label>
+                        <select id="creditUnits" required aria-required="true">
+                            <option value="">Select</option>
+                            <option value="1">1 Unit</option>
+                            <option value="2">2 Units</option>
+                            <option value="3">3 Units</option>
+                            <option value="4">4 Units</option>
+                            <option value="5">5 Units</option>
+                            <option value="6">6 Units</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="grade">
+                            Grade <span aria-label="required">*</span>
+                        </label>
+                        <select id="grade" required aria-required="true">
+                            <option value="">Select</option>
+                            <option value="A">A (5.0)</option>
+                            <option value="B">B (4.0)</option>
+                            <option value="C">C (3.0)</option>
+                            <option value="D">D (2.0)</option>
+                            <option value="E">E (1.0)</option>
+                            <option value="F">F (0.0)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span aria-hidden="true">➕</span>
+                    <span>Add Course</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- ==================== STATISTICS CARDS ==================== -->
+        <div class="stats-grid" role="region" aria-label="Academic statistics">
+            <div class="stat-card">
+                <div class="stat-label">Total Courses</div>
+                <div class="stat-value" id="totalCourses">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Credits</div>
+                <div class="stat-value" id="totalCredits">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Current GPA</div>
+                <div class="stat-value" id="currentGPA">0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Cumulative GPA</div>
+                <div class="stat-value" id="cumulativeGPA">0.00</div>
+            </div>
+        </div>
+
+        <!-- ==================== COURSES TABLE ==================== -->
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <span class="card-icon" aria-hidden="true">📋</span>
+                    <span>Your Courses</span>
+                </h2>
+                <div class="btn-group" id="tableActions" style="display: none;">
+                    <button class="btn btn-danger btn-sm" onclick="clearAllCourses()">
+                        <span aria-hidden="true">🗑️</span>
+                        <span>Clear All</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <div id="coursesTableContainer">
+                    <div class="empty-state">
+                        <div class="empty-state-icon" aria-hidden="true">📚</div>
+                        <div class="empty-state-text">No courses added yet. Start by adding your first course above!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grade Distribution Chart -->
+            <div class="chart-container" id="chartContainer" style="display: none;">
+                <div class="chart-title">📊 Grade Distribution</div>
+                <div class="chart-bars" id="gradeChart" role="img" aria-label="Bar chart showing grade distribution"></div>
+            </div>
+        </section>
+
+        <!-- ==================== CUMULATIVE GPA TRACKER ==================== -->
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <span class="card-icon" aria-hidden="true">📈</span>
+                    <span>Cumulative GPA Tracker</span>
+                </h2>
+            </div>
+            
+            <p style="color: var(--text-light); margin-bottom: var(--spacing-lg); font-size: clamp(13px, 3vw, 15px);">
+                Enter your previous semester data to calculate your overall cumulative GPA across all semesters.
+            </p>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="previousGPA">Previous GPA</label>
+                    <input 
+                        type="number" 
+                        id="previousGPA" 
+                        placeholder="e.g., 3.75" 
+                        step="0.01"
+                        min="0"
+                        max="5"
+                        oninput="calculateCumulativeGPA()"
+                        aria-describedby="previousGPAHelp"
+                    >
+                    <small id="previousGPAHelp" style="color: var(--text-light); font-size: 12px;">Enter GPA between 0.00 and 5.00</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="previousCredits">Previous Total Credits</label>
+                    <input 
+                        type="number" 
+                        id="previousCredits" 
+                        placeholder="e.g., 48" 
+                        min="0"
+                        oninput="calculateCumulativeGPA()"
+                        aria-describedby="previousCreditsHelp"
+                    >
+                    <small id="previousCreditsHelp" style="color: var(--text-light); font-size: 12px;">Total credit units from previous semesters</small>
+                </div>
+                
+                <div class="form-group">
+                    <button class="btn btn-secondary btn-block" onclick="clearPreviousData()">
+                        <span aria-hidden="true">🔄</span>
+                        <span>Clear Previous Data</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GPA PREDICTOR ==================== -->
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <span class="card-icon" aria-hidden="true">🎯</span>
+                    <span>GPA Target Predictor</span>
+                </h2>
+            </div>
+            
+            <p style="color: var(--text-light); margin-bottom: var(--spacing-lg); font-size: clamp(13px, 3vw, 15px);">
+                Set your target GPA and discover what grades you need to achieve your academic goals.
+            </p>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="targetGPA">Target GPA</label>
+                    <input 
+                        type="number" 
+                        id="targetGPA" 
+                        placeholder="e.g., 4.50" 
+                        step="0.01"
+                        min="0"
+                        max="5"
+                        aria-describedby="targetGPAHelp"
+                    >
+                    <small id="targetGPAHelp" style="color: var(--text-light); font-size: 12px;">Your desired GPA goal</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="remainingCredits">Remaining Credit Units</label>
+                    <input 
+                        type="number" 
+                        id="remainingCredits" 
+                        placeholder="e.g., 20" 
+                        min="0"
+                        aria-describedby="remainingCreditsHelp"
+                    >
+                    <small id="remainingCreditsHelp" style="color: var(--text-light); font-size: 12px;">Credits left this semester</small>
+                </div>
+                
+                <div class="form-group">
+                    <button class="btn btn-primary btn-block" onclick="predictGPA()">
+                        <span aria-hidden="true">🔮</span>
+                        <span>Calculate Prediction</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="predictionResult" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- ==================== DATA MANAGEMENT ==================== -->
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <span class="card-icon" aria-hidden="true">💾</span>
+                    <span>Data Management</span>
+                </h2>
+            </div>
+            
+            <div class="btn-group">
+                <button class="btn btn-success" onclick="exportData()">
+                    <span aria-hidden="true">📥</span>
+                    <span>Export Data</span>
+                </button>
+                
+                <button class="btn btn-warning" onclick="document.getElementById('importFile').click()">
+                    <span aria-hidden="true">📤</span>
+                    <span>Import Data</span>
+                </button>
+                <input 
+                    type="file" 
+                    id="importFile" 
+                    accept=".json" 
+                    style="display: none;" 
+                    onchange="importData(event)"
+                    aria-label="Import data file"
+                >
+                
+                <button class="btn btn-secondary" onclick="window.print()">
+                    <span aria-hidden="true">🖨️</span>
+                    <span>Print Report</span>
+                </button>
+                
+                <button class="btn btn-danger" onclick="confirmClearAll()">
+                    <span aria-hidden="true">🗑️</span>
+                    <span>Clear All Data</span>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== CONFIRMATION MODAL ==================== -->
+    <div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Confirm Action</h3>
+            </div>
+            <div class="modal-body" id="modalBody">
+                Are you sure you want to proceed with this action?
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-danger" id="modalConfirmBtn" onclick="closeModal()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        'use strict';
+        
+        // ==================== DATA STRUCTURE & CONSTANTS ====================
+        let courses = [];
+        
+        const GRADE_POINTS = {
+            'A': 5.0,
+            'B': 4.0,
+            'C': 3.0,
+            'D': 2.0,
+            'E': 1.0,
+            'F': 0.0
+        };
+        
+        const STORAGE_KEY = 'delishGPACalculatorData';
+        
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            updateUI();
+            setupEventListeners();
+            setupKeyboardNavigation();
+        });
+        
+        function setupEventListeners() {
+            // Auto-save on input changes
+            document.getElementById('previousGPA').addEventListener('input', debounce(saveData, 500));
+            document.getElementById('previousCredits').addEventListener('input', debounce(saveData, 500));
+            
+            // Close modal on background click
+            document.getElementById('confirmModal').addEventListener('click', function(e) {
+                if (e.target === this) closeModal();
+            });
+            
+            // Form validation
+            const form = document.getElementById('courseForm');
+            form.addEventListener('input', function(e) {
+                validateField(e.target);
+            });
+        }
+        
+        function setupKeyboardNavigation() {
+            // ESC key to close modal
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeModal();
+            });
+            
+            // Enter key on instructions toggle
+            const instructionsHeader = document.querySelector('.instructions-header');
+            instructionsHeader.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') toggleInstructions();
+            });
+        }
+        
+        // ==================== COURSE MANAGEMENT ====================
+        function addCourse(event) {
+            event.preventDefault();
+            
+            const courseName = document.getElementById('courseName').value.trim();
+            const creditUnits = parseInt(document.getElementById('creditUnits').value);
+            const grade = document.getElementById('grade').value;
+            
+            // Validation
+            if (!courseName || !creditUnits || !grade) {
+                showAlert('⚠️ Please fill in all required fields', 'warning');
+                return;
+            }
+            
+            if (courseName.length < 2) {
+                showAlert('⚠️ Course name must be at least 2 characters long', 'warning');
+                return;
+            }
+            
+            // Create course object
+            const course = {
+                id: Date.now(),
+                name: courseName,
+                credits: creditUnits,
+                grade: grade,
+                gradePoint: GRADE_POINTS[grade],
+                timestamp: new Date().toISOString()
+            };
+            
+            // Add to courses array
+            courses.push(course);
+            
+            // Reset form and focus
+            document.getElementById('courseForm').reset();
+            document.getElementById('courseName').focus();
+            
+            // Update UI and save
+            updateUI();
+            saveData();
+            
+            showAlert('✅ Course added successfully!', 'success');
+            
+            // Animate new row
+            requestAnimationFrame(() => {
+                const newRow = document.querySelector(`tr[data-id="${course.id}"]`);
+                if (newRow) {
+                    newRow.style.animation = 'fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+                }
+            });
+        }
+        
+        function editCourse(id) {
+            const course = courses.find(c => c.id === id);
+            if (!course) return;
+            
+            // Prompt for new values
+            const newName = prompt('Edit course name:', course.name);
+            if (newName === null) return; // User cancelled
+            
+            const newCredits = prompt('Edit credit units (1-6):', course.credits);
+            if (newCredits === null) return;
+            
+            const newGrade = prompt('Edit grade (A, B, C, D, E, F):', course.grade);
+            if (newGrade === null) return;
+            
+            // Validate inputs
+            const validGrades = ['A', 'B', 'C', 'D', 'E', 'F'];
+            const gradeUpper = newGrade.toUpperCase().trim();
+            
+            if (!validGrades.includes(gradeUpper)) {
+                showAlert('❌ Invalid grade! Please use A, B, C, D, E, or F', 'danger');
+                return;
+            }
+            
+            const credits = parseInt(newCredits);
+            if (isNaN(credits) || credits < 1 || credits > 6) {
+                showAlert('❌ Invalid credit units! Please enter a number between 1 and 6', 'danger');
+                return;
+            }
+            
+            if (newName.trim().length < 2) {
+                showAlert('❌ Course name must be at least 2 characters long', 'danger');
+                return;
+            }
+            
+            // Update course
+            course.name = newName.trim();
+            course.credits = credits;
+            course.grade = gradeUpper;
+            course.gradePoint = GRADE_POINTS[gradeUpper];
+            
+            updateUI();
+            saveData();
+            showAlert('✅ Course updated successfully!', 'success');
+        }
+        
+        function deleteCourse(id) {
+            courses = courses.filter(course => course.id !== id);
+            updateUI();
+            saveData();
+            showAlert('🗑️ Course deleted', 'info');
+        }
+        
+        function clearAllCourses() {
+            showConfirmModal(
+                'Clear All Courses',
+                'Are you sure you want to delete all courses? This action cannot be undone.',
+                () => {
+                    courses = [];
+                    updateUI();
+                    saveData();
+                    showAlert('🗑️ All courses cleared', 'info');
+                }
+            );
+        }
+        
+        // ==================== GPA CALCULATIONS ====================
+        function calculateGPA() {
+            if (courses.length === 0) {
+                return { gpa: 0, totalCredits: 0, totalPoints: 0 };
+            }
+            
+            let totalPoints = 0;
+            let totalCredits = 0;
+            
+            courses.forEach(course => {
+                const points = course.gradePoint * course.credits;
+                totalPoints += points;
+                totalCredits += course.credits;
+            });
+            
+            const gpa = totalCredits > 0 ? totalPoints / totalCredits : 0;
+            
+            return {
+                gpa: parseFloat(gpa.toFixed(2)),
+                totalCredits: totalCredits,
+                totalPoints: parseFloat(totalPoints.toFixed(2))
+            };
+        }
+        
+        function calculateCumulativeGPA() {
+            const currentData = calculateGPA();
+            const previousGPA = parseFloat(document.getElementById('previousGPA').value) || 0;
+            const previousCredits = parseInt(document.getElementById('previousCredits').value) || 0;
+            
+            // Validate previous GPA
+            if (previousGPA < 0 || previousGPA > 5) {
+                document.getElementById('previousGPA').value = '';
+                return currentData.gpa;
+            }
+            
+            if (previousGPA === 0 && previousCredits === 0) {
+                return currentData.gpa;
+            }
+            
+            const previousPoints = previousGPA * previousCredits;
+            const totalPoints = previousPoints + currentData.totalPoints;
+            const totalCredits = previousCredits + currentData.totalCredits;
+            
+            if (totalCredits === 0) return 0;
+            
+            const cumulativeGPA = totalPoints / totalCredits;
+            return parseFloat(cumulativeGPA.toFixed(2));
+        }
+        
+        function getGPAClassification(gpa) {
+            if (gpa >= 4.50) return 'First Class Honours';
+            if (gpa >= 3.50) return 'Second Class Honours (Upper Division)';
+            if (gpa >= 2.40) return 'Second Class Honours (Lower Division)';
+            if (gpa >= 1.50) return 'Third Class Honours';
+            if (gpa >= 1.00) return 'Pass';
+            return 'Fail';
+        }
+        
+        function getGPAColor(gpa) {
+            if (gpa >= 4.50) return 'linear-gradient(135deg, #10B981, #059669)'; // Excellent - Green
+            if (gpa >= 3.50) return 'linear-gradient(135deg, #2563EB, #1e40af)'; // Good - Blue
+            if (gpa >= 2.50) return 'linear-gradient(135deg, #F59E0B, #d97706)'; // Fair - Yellow
+            return 'linear-gradient(135deg, #EF4444, #dc2626)'; // Poor - Red
+        }
+        
+        function predictGPA() {
+            const targetGPA = parseFloat(document.getElementById('targetGPA').value);
+            const remainingCredits = parseInt(document.getElementById('remainingCredits').value);
+            
+            // Validation
+            if (!targetGPA || !remainingCredits) {
+                showAlert('⚠️ Please enter both target GPA and remaining credits', 'warning');
+                document.getElementById('predictionResult').innerHTML = '';
+                return;
+            }
+            
+            if (targetGPA < 0 || targetGPA > 5) {
+                showAlert('❌ Target GPA must be between 0.00 and 5.00', 'danger');
+                document.getElementById('predictionResult').innerHTML = '';
+                return;
+            }
+            
+            if (remainingCredits < 0) {
+                showAlert('❌ Remaining credits cannot be negative', 'danger');
+                document.getElementById('predictionResult').innerHTML = '';
+                return;
+            }
+            
+            const currentData = calculateGPA();
+            const previousGPA = parseFloat(document.getElementById('previousGPA').value) || 0;
+            const previousCredits = parseInt(document.getElementById('previousCredits').value) || 0;
+            
+            const currentPoints = currentData.totalPoints + (previousGPA * previousCredits);
+            const currentTotalCredits = currentData.totalCredits + previousCredits;
+            
+            const totalCreditsNeeded = currentTotalCredits + remainingCredits;
+            const totalPointsNeeded = targetGPA * totalCreditsNeeded;
+            const remainingPointsNeeded = totalPointsNeeded - currentPoints;
+            const requiredAverage = remainingCredits > 0 ? remainingPointsNeeded / remainingCredits : 0;
+            
+            let resultHTML = '<div style="margin-top: var(--spacing-lg); padding: var(--spacing-lg); background: var(--background); border-radius: var(--radius-md); animation: fadeInUp 0.5s ease;">';
+            
+            if (requiredAverage > 5.0) {
+                const maxPossibleGPA = ((currentPoints + (5.0 * remainingCredits)) / totalCreditsNeeded).toFixed(2);
+                resultHTML += `
+                    <div class="alert alert-danger">
+                        <div class="alert-icon">❌</div>
+                        <div>
+                            <strong>Target Not Achievable</strong><br>
+                            Even with all A's (5.0) in your remaining ${remainingCredits} credit units, 
+                            you cannot reach a GPA of ${targetGPA.toFixed(2)}.<br><br>
+                            <strong>Maximum Possible GPA:</strong> ${maxPossibleGPA}<br>
+                            <strong>Recommendation:</strong> Consider setting a more realistic target or extending your timeline.
+                        </div>
+                    </div>
+                `;
+            } else if (requiredAverage < 0) {
+                resultHTML += `
+                    <div class="alert alert-success">
+                        <div class="alert-icon">🎉</div>
+                        <div>
+                            <strong>Target Already Achieved!</strong><br>
+                            Congratulations! Your current GPA of ${currentData.gpa.toFixed(2)} is already above your target. 
+                            Keep up the excellent work!
+                        </div>
+                    </div>
+                `;
+            } else {
+                let gradeNeeded = '';
+                let achievability = '';
+                
+                if (requiredAverage >= 4.5) {
+                    gradeNeeded = 'Mostly A\'s (5.0)';
+                    achievability = 'Very challenging - requires excellent performance';
+                } else if (requiredAverage >= 3.5) {
+                    gradeNeeded = 'Mix of A\'s and B\'s (4.0-5.0)';
+                    achievability = 'Challenging but achievable with hard work';
+                } else if (requiredAverage >= 2.5) {
+                    gradeNeeded = 'B\'s and C\'s (3.0-4.0)';
+                    achievability = 'Moderately achievable with consistent effort';
+                } else if (requiredAverage >= 1.5) {
+                    gradeNeeded = 'C\'s and D\'s (2.0-3.0)';
+                    achievability = 'Achievable with regular study';
+                } else {
+                    gradeNeeded = 'D\'s and E\'s (1.0-2.0)';
+                    achievability = 'Easily achievable';
+                }
+                
+                resultHTML += `
+                    <div class="alert alert-info">
+                        <div class="alert-icon">🎯</div>
+                        <div>
+                            <strong>Prediction Results</strong><br><br>
+                            <strong>Required Average Grade Point:</strong> ${requiredAverage.toFixed(2)}<br>
+                            <strong>Approximate Grades Needed:</strong> ${gradeNeeded}<br>
+                            <strong>Achievability:</strong> ${achievability}<br><br>
+                            To reach your target GPA of <strong>${targetGPA.toFixed(2)}</strong>, 
+                            you need to maintain an average of <strong>${requiredAverage.toFixed(2)}</strong> 
+                            grade points across your remaining <strong>${remainingCredits}</strong> credit units.
+                        </div>
+                    </div>
+                `;
+            }
+            
+            resultHTML += '</div>';
+            document.getElementById('predictionResult').innerHTML = resultHTML;
+        }
+        
+        // ==================== UI UPDATES ====================
+        function updateUI() {
+            const gpaData = calculateGPA();
+            const cumulativeGPA = calculateCumulativeGPA();
+            
+            // Update header GPA display
+            updateHeaderGPA(gpaData.gpa);
+            
+            // Update statistics cards
+            updateStatistics(gpaData, cumulativeGPA);
+            
+            // Update courses table
+            updateCoursesTable();
+            
+            // Update grade chart
+            updateGradeChart();
+            
+            // Show/hide table actions
+            document.getElementById('tableActions').style.display = 
+                courses.length > 0 ? 'flex' : 'none';
+        }
+        
+        function updateHeaderGPA(gpa) {
+            const gpaValue = document.querySelector('.gpa-value');
+            const gpaClass = document.querySelector('.gpa-class');
+            const gpaDisplay = document.querySelector('.gpa-display');
+            
+            gpaValue.textContent = gpa.toFixed(2);
+            gpaClass.textContent = getGPAClassification(gpa);
+            gpaDisplay.style.background = getGPAColor(gpa);
+            
+            // Animate value change
+            gpaValue.style.animation = 'none';
+            requestAnimationFrame(() => {
+                gpaValue.style.animation = 'scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+            });
+        }
+        
+        function updateStatistics(gpaData, cumulativeGPA) {
+            document.getElementById('totalCourses').textContent = courses.length;
+            document.getElementById('totalCredits').textContent = gpaData.totalCredits;
+            document.getElementById('currentGPA').textContent = gpaData.gpa.toFixed(2);
+            document.getElementById('cumulativeGPA').textContent = cumulativeGPA.toFixed(2);
+        }
+        
+        function updateCoursesTable() {
+            const container = document.getElementById('coursesTableContainer');
+            
+            if (courses.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📚</div>
+                        <div class="empty-state-text">No courses added yet. Start by adding your first course above!</div>
+                    </div>
+                `;
+                document.getElementById('chartContainer').style.display = 'none';
+                return;
+            }
+            
+            let tableHTML = `
+                <table role="table" aria-label="Course list">
+                    <thead>
+                        <tr>
+                            <th scope="col">Course Name/Code</th>
+                            <th scope="col">Credits</th>
+                            <th scope="col">Grade</th>
+                            <th scope="col">Points</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            courses.forEach(course => {
+                const points = (course.gradePoint * course.credits).toFixed(2);
+                tableHTML += `
+                    <tr data-id="${course.id}">
+                        <td>${escapeHtml(course.name)}</td>
+                        <td>${course.credits}</td>
+                        <td><span class="grade-badge grade-${course.grade}">${course.grade}</span></td>
+                        <td>${points}</td>
+                        <td>
+                            <button 
+                                class="btn btn-secondary btn-sm" 
+                                onclick="editCourse(${course.id})"
+                                aria-label="Edit ${escapeHtml(course.name)}"
+                            >
+                                <span aria-hidden="true">✏️</span> Edit
+                            </button>
+                            <button 
+                                class="btn btn-danger btn-sm" 
+                                onclick="deleteCourse(${course.id})"
+                                aria-label="Delete ${escapeHtml(course.name)}"
+                            >
+                                <span aria-hidden="true">🗑️</span> Delete
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tableHTML += '</tbody></table>';
+            container.innerHTML = tableHTML;
+            document.getElementById('chartContainer').style.display = 'block';
+        }
+        
+        function updateGradeChart() {
+            const gradeCounts = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 };
+            
+            courses.forEach(course => {
+                gradeCounts[course.grade]++;
+            });
+            
+            const maxCount = Math.max(...Object.values(gradeCounts), 1);
+            let chartHTML = '';
+            
+            Object.keys(gradeCounts).forEach(grade => {
+                const count = gradeCounts[grade];
+                const heightPercent = (count / maxCount) * 100;
+                
+                chartHTML += `
+                    <div class="chart-bar">
+                        <div 
+                            class="chart-bar-fill" 
+                            style="height: ${heightPercent}%"
+                            role="img"
+                            aria-label="Grade ${grade}: ${count} courses"
+                        >
+                            ${count > 0 ? `<div class="chart-bar-value">${count}</div>` : ''}
+                        </div>
+                        <div class="chart-bar-label">${grade}</div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('gradeChart').innerHTML = chartHTML;
+        }
+        
+        // ==================== DATA PERSISTENCE ====================
+        function saveData() {
+            const data = {
+                courses: courses,
+                previousGPA: document.getElementById('previousGPA').value,
+                previousCredits: document.getElementById('previousCredits').value,
+                lastSaved: new Date().toISOString(),
+                version: '1.0'
+            };
+            
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            } catch (e) {
+                console.error('Error saving to localStorage:', e);
+                if (e.name === 'QuotaExceededError') {
+                    showAlert('⚠️ Storage quota exceeded. Please export your data.', 'warning');
+                } else {
+                    showAlert('⚠️ Unable to save data automatically.', 'warning');
+                }
+            }
+        }
+        
+        function loadData() {
+            try {
+                const savedData = localStorage.getItem(STORAGE_KEY);
+                if (savedData) {
+                    const data = JSON.parse(savedData);
+                    courses = data.courses || [];
+                    document.getElementById('previousGPA').value = data.previousGPA || '';
+                    document.getElementById('previousCredits').value = data.previousCredits || '';
+                }
+            } catch (e) {
+                console.error('Error loading from localStorage:', e);
+                showAlert('⚠️ Unable to load saved data. Starting fresh.', 'info');
+            }
+        }
+        
+        function exportData() {
+            const gpaData = calculateGPA();
+            const cumulativeGPA = calculateCumulativeGPA();
+            
+            const exportObject = {
+                studentData: {
+                    courses: courses,
+                    previousGPA: document.getElementById('previousGPA').value,
+                    previousCredits: document.getElementById('previousCredits').value
+                },
+                calculatedResults: {
+                    currentGPA: gpaData.gpa,
+                    cumulativeGPA: cumulativeGPA,
+                    totalCourses: courses.length,
+                    totalCredits: gpaData.totalCredits,
+                    classification: getGPAClassification(cumulativeGPA)
+                },
+                metadata: {
+                    exportDate: new Date().toISOString(),
+                    appName: 'Delish Study Hub GPA Calculator',
+                    version: '1.0'
+                }
+            };
+            
+            const dataStr = JSON.stringify(exportObject, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `delish-gpa-data-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showAlert('✅ Data exported successfully!', 'success');
+        }
+        
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (!file.name.endsWith('.json')) {
+                showAlert('❌ Please select a valid JSON file', 'danger');
+                event.target.value = '';
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedData = JSON.parse(e.target.result);
+                    
+                    // Support both new and old format
+                    if (importedData.studentData) {
+                        // New format
+                        courses = importedData.studentData.courses || [];
+                        document.getElementById('previousGPA').value = importedData.studentData.previousGPA || '';
+                        document.getElementById('previousCredits').value = importedData.studentData.previousCredits || '';
+                    } else {
+                        // Old format (backward compatibility)
+                        courses = importedData.courses || [];
+                        document.getElementById('previousGPA').value = importedData.previousGPA || '';
+                        document.getElementById('previousCredits').value = importedData.previousCredits || '';
+                    }
+                    
+                    updateUI();
+                    saveData();
+                    showAlert('✅ Data imported successfully!', 'success');
+                } catch (error) {
+                    console.error('Import error:', error);
+                    showAlert('❌ Invalid JSON file. Please check the file format.', 'danger');
+                }
+            };
+            
+            reader.onerror = function() {
+                showAlert('❌ Error reading file. Please try again.', 'danger');
+            };
+            
+            reader.readAsText(file);
+            event.target.value = ''; // Reset file input
+        }
+        
+        function clearPreviousData() {
+            document.getElementById('previousGPA').value = '';
+            document.getElementById('previousCredits').value = '';
+            updateUI();
+            saveData();
+            showAlert('🔄 Previous semester data cleared', 'info');
+        }
+        
+        function confirmClearAll() {
+            showConfirmModal(
+                'Clear All Data',
+                'Are you sure you want to delete ALL data including courses and previous semester information? This action cannot be undone and all your progress will be lost.',
+                () => {
+                    courses = [];
+                    document.getElementById('previousGPA').value = '';
+                    document.getElementById('previousCredits').value = '';
+                    document.getElementById('targetGPA').value = '';
+                    document.getElementById('remainingCredits').value = '';
+                    document.getElementById('predictionResult').innerHTML = '';
+                    
+                    try {
+                        localStorage.removeItem(STORAGE_KEY);
+                    } catch (e) {
+                        console.error('Error clearing localStorage:', e);
+                    }
+                    
+                    updateUI();
+                    showAlert('🗑️ All data cleared successfully', 'info');
+                }
+            );
+        }
+        
+        // ==================== UI HELPERS ====================
+        function showAlert(message, type = 'info') {
+            const icons = {
+                success: '✅',
+                danger: '❌',
+                warning: '⚠️',
+                info: 'ℹ️'
+            };
+            
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.setAttribute('role', 'alert');
+            alertDiv.innerHTML = `
+                <div class="alert-icon">${icons[type] || icons.info}</div>
+                <div>${message}</div>
+            `;
+            
+            const container = document.querySelector('.container');
+            container.insertBefore(alertDiv, container.firstChild);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                alertDiv.style.animation = 'fadeOut 0.5s ease forwards';
+                setTimeout(() => alertDiv.remove(), 500);
+            }, 5000);
+        }
+        
+        function showConfirmModal(title, message, onConfirm) {
+            const modal = document.getElementById('confirmModal');
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').textContent = message;
+            
+            const confirmBtn = document.getElementById('modalConfirmBtn');
+            confirmBtn.onclick = () => {
+                onConfirm();
+                closeModal();
+            };
+            
+            modal.classList.add('active');
+            confirmBtn.focus();
+        }
+        
+        function closeModal() {
+            document.getElementById('confirmModal').classList.remove('active');
+        }
+        
+        function toggleInstructions() {
+            const content = document.getElementById('instructionsContent');
+            const toggle = document.getElementById('instructionsToggle');
+            const header = document.querySelector('.instructions-header');
+            
+            const isOpen = content.classList.toggle('open');
+            toggle.classList.toggle('open');
+            header.setAttribute('aria-expanded', isOpen);
+        }
+        
+        // ==================== UTILITY FUNCTIONS ====================
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        function validateField(field) {
+            if (field.validity.valid) {
+                field.style.borderColor = '';
+            } else {
+                field.style.borderColor = 'var(--danger)';
+            }
+        }
+        
+        // Add fadeOut animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+                to {
+                    opacity: 0;
+                    transform: translateX(30px);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // ==================== SERVICE WORKER (Optional - for offline support) ====================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                // Uncomment to enable service worker for offline support
+                // navigator.serviceWorker.register('/sw.js')
+                //     .then(reg => console.log('Service Worker registered'))
+                //     .catch(err => console.log('Service Worker registration failed'));
+            });
+        }
+    </script>
+</body>
+</html>
